@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dragon Ball Super — Season 4 (30 Episodes • EP 47–76)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Inter, and Noto Serif JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serifDisplay: ['Cinzel', 'serif'],
+                        jpSerif: ['Noto Serif JP', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #060b16;
+            color: #e0f2fe;
+            overflow-x: clip;
+        }
+
+        /* Super Saiyan Blue cyan & Future Rose grid texture */
+        .warm-pattern {
+            background-image:
+                radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px),
+                radial-gradient(rgba(244, 114, 182, 0.10) 1px, #060b16 1px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+        }
+
+        /* Super Saiyan Blue Cyan, Rosé Pink & Future Gold Gradient Text */
+        .text-angel-gradient {
+            background: linear-gradient(120deg, #38bdf8 0%, #f472b6 38%, #facc15 74%, #22d3ee 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: angelShimmer 6s ease-in-out infinite;
+        }
+
+        @keyframes angelShimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes heroRise {
+            0% {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-hero-rise {
+            animation: heroRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .animate-hero-rise-delay-1 {
+            animation: heroRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+        }
+
+        .animate-hero-rise-delay-2 {
+            animation: heroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+        }
+
+        @keyframes ribbonPulse {
+            0%, 100% { opacity: 0.75; transform: scaleX(0.96); }
+            50% { opacity: 1; transform: scaleX(1.04); }
+        }
+
+        .animate-ribbon-pulse {
+            transform-origin: center;
+            animation: ribbonPulse 4s ease-in-out infinite;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060b16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0284c7;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38bdf8;
+        }
+    </style>
+</head>
+<body class="warm-pattern font-sans antialiased selection:bg-sky-400 selection:text-slate-950">
+
+    <!-- Ambient Super Saiyan Blue & Future Spark Canvas -->
+    <canvas id="ambientCanvas" class="fixed inset-0 pointer-events-none z-[1] opacity-70"></canvas>
+
+    <!-- Sticky Header Navigation -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-[#060b16]/90 border-b border-sky-400/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-400 via-pink-400 to-amber-300 flex items-center justify-center shadow-lg shadow-sky-950/70 border border-sky-200/50">
+                        <span class="font-jpSerif font-black text-slate-950 text-sm">超</span>
+                    </div>
+                    <div>
+                        <span class="font-serifDisplay font-bold tracking-wider text-sm sm:text-base text-sky-100 group-hover:text-sky-300 transition-colors">
+                            DRAGON BALL SUPER
+                        </span>
+                        <span class="hidden md:inline-block ml-2 text-xs text-pink-300/80 font-jpSerif">
+                            ドラゴンボール超 — 第4期・全30話 (EP 47–76)
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+                    <a href="#characters" class="hover:text-sky-300 transition-colors">Key Figures</a>
+                    <a href="#routines" class="hover:text-sky-300 transition-colors">Rosé &amp; Training Arts</a>
+                    <a href="#episodes" class="hover:text-sky-300 transition-colors">30 Episodes</a>
+                    <a href="#videos" class="hover:text-sky-300 transition-colors">Themes &amp; Links</a>
+                    <a href="#circles" class="hover:text-sky-300 transition-colors">Worlds &amp; Factions</a>
+                </nav>
+
+                <!-- Particle Mode Toggle & Admin Button -->
+                <div class="flex items-center gap-2">
+                    <button id="particleToggleBtn" type="button"
+                        class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-sky-950/70 hover:bg-sky-900/75 text-sky-200 border border-sky-400/40 transition-all cursor-pointer">
+                        <span id="particleDot" class="w-2 h-2 rounded-full bg-sky-300 animate-pulse"></span>
+                        <span id="particleLabel">Super Saiyan Blue Sparks</span>
+                    </button>
+
+                    <button id="adminToggleBtn" type="button"
+                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900/90 hover:bg-slate-800 text-pink-300 border border-pink-400/35 transition-all cursor-pointer"
+                        title="Admin Link Manager">
+                        <svg id="adminLockIcon" class="w-3.5 h-3.5 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                        <span id="adminBtnText">Admin</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative z-[2] overflow-hidden border-b border-sky-950/80">
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[40rem] h-[40rem] rounded-full bg-sky-500/14 blur-3xl"></div>
+            <div class="absolute top-16 left-1/4 w-[24rem] h-[24rem] rounded-full bg-pink-500/14 blur-3xl"></div>
+            <div class="absolute bottom-0 inset-x-0 h-44 bg-gradient-to-t from-[#060b16] via-[#060b16]/85 to-transparent"></div>
+            <svg viewBox="0 0 1440 280" preserveAspectRatio="none" class="absolute bottom-0 inset-x-0 w-full h-44 sm:h-56 opacity-50">
+                <defs>
+                    <linearGradient id="skylineGrad" x1="0" y1="0" x2="0" x2="1">
+                        <stop offset="0%" stop-color="#0369a1"/>
+                        <stop offset="100%" stop-color="#060b16"/>
+                    </linearGradient>
+                </defs>
+                <path fill="url(#skylineGrad)" d="M0,195 L130,195 L175,115 L295,115 L340,185 L520,185 L575,90 L680,90 L735,175 L940,175 L995,110 L1145,110 L1195,190 L1440,190 L1440,280 L0,280 Z"/>
+                <circle cx="720" cy="72" r="24" fill="#38bdf8" fill-opacity="0.24"/>
+            </svg>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 text-center">
+            <div class="max-w-4xl mx-auto flex flex-col items-center">
+                <div class="animate-hero-rise inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-sky-950/65 border border-sky-300/40 text-sky-200 text-xs font-semibold tracking-wider uppercase mb-6 shadow-sm shadow-sky-950/50">
+                    <span class="font-jpSerif text-pink-300 font-black">超</span>
+                    <span>Dragon Ball Super • Season 4</span>
+                    <span class="px-1.5 py-0.5 rounded bg-pink-500/15 border border-pink-400/30 font-jpSerif text-[11px] text-pink-200">全30話 EP 47–76</span>
+                </div>
+
+                <h1 class="animate-hero-rise-delay-1 font-serifDisplay font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.06] mb-4 text-center">
+                    <span class="text-white block drop-shadow-[0_4px_18px_rgba(0,0,0,0.9)]">DRAGON BALL SUPER</span>
+                    <span class="text-angel-gradient block drop-shadow-[0_4px_26px_rgba(56,189,248,0.28)]">SEASON 4 • 30 EPISODES</span>
+                </h1>
+
+                <div class="animate-hero-rise-delay-1 flex items-center justify-center gap-3 my-5 w-full">
+                    <span class="h-[2px] w-16 sm:w-28 rounded-full bg-gradient-to-l from-sky-300 via-pink-400 to-transparent animate-ribbon-pulse"></span>
+                    <span class="font-jpSerif text-xs tracking-[0.22em] text-sky-200/95 uppercase">ドラゴンボール超 · 未来トランクス編から亀仙人の修業・悟飯の活躍まで全30話</span>
+                    <span class="h-[2px] w-16 sm:w-28 rounded-full bg-gradient-to-r from-sky-300 via-pink-400 to-transparent animate-ribbon-pulse"></span>
+                </div>
+
+                <p class="font-jpSerif text-lg sm:text-xl text-slate-300 mb-6 text-center">
+                    ドラゴンボール超 第4期（全30話・第47話〜第76話）— ゴクウブラック、ザマス、そして新たな戦いの幕開け
+                </p>
+
+                <p class="animate-hero-rise-delay-2 text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-8 text-center">
+                    Across all <strong class="text-sky-300">30 episodes</strong> of <strong class="text-pink-300">Dragon Ball Super Season 4 (EP 47–76)</strong>, <strong class="text-sky-300">Future Trunks</strong> arrives to battle <strong class="text-rose-300">Goku Black</strong> and <strong class="text-purple-300">Zamasu</strong>, followed by <strong class="text-amber-300">Goku &amp; Krillin’s training</strong> and <strong class="text-cyan-300">Gohan’s comeback</strong> ahead of the next tournament.
+                </p>
+
+                <div class="animate-hero-rise-delay-2 flex flex-wrap items-center justify-center gap-4">
+                    <a href="#episodes" class="px-6 py-3 rounded-xl bg-gradient-to-r from-sky-400 via-pink-400 to-amber-300 hover:from-sky-300 hover:to-amber-200 text-slate-950 font-bold text-sm shadow-lg shadow-sky-950/50 transition-all">
+                        Explore All 30 Episodes
+                    </a>
+                    <a href="#videos" class="px-5 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-sky-200 border border-sky-400/35 font-semibold text-sm transition-all">
+                        ▶ Super Themes &amp; Links
+                    </a>
+                    <a href="#routines" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-100 border border-slate-700 font-semibold text-sm transition-all">
+                        Rosé &amp; Training Arts
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Season 4 Stats Bar -->
+            <div class="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-slate-800/80 pt-8 text-left">
+                <div class="bg-slate-900/70 border border-slate-800/90 rounded-2xl p-4">
+                    <div class="text-2xl sm:text-3xl font-serifDisplay font-bold text-sky-300">30 Eps</div>
+                    <div class="text-xs text-slate-400 mt-1">Super Season 4 (EP 47–76)</div>
+                </div>
+                <div class="bg-slate-900/70 border border-slate-800/90 rounded-2xl p-4">
+                    <div class="text-2xl sm:text-3xl font-serifDisplay font-bold text-pink-300">SSJ Rosé</div>
+                    <div class="text-xs text-slate-400 mt-1">Goku Black &amp; Zamasu</div>
+                </div>
+                <div class="bg-slate-900/70 border border-slate-800/90 rounded-2xl p-4">
+                    <div class="text-2xl sm:text-3xl font-serifDisplay font-bold text-cyan-300">Vegito Blue</div>
+                    <div class="text-xs text-slate-400 mt-1">Future Arc Climax</div>
+                </div>
+                <div class="bg-slate-900/70 border border-slate-800/90 rounded-2xl p-4">
+                    <div class="text-2xl sm:text-3xl font-serifDisplay font-bold text-amber-300">EP 68–76</div>
+                    <div class="text-xs text-slate-400 mt-1">Training &amp; Gohan’s Return</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: Main Characters -->
+    <section id="characters" class="relative z-[2] py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+                <span class="text-sky-300 text-xs font-bold tracking-widest uppercase">Future Timeline, Universe 10 &amp; Earth</span>
+                <h2 class="font-serifDisplay text-3xl sm:text-4xl font-bold text-white mt-1">Super Season 4 Key Figures</h2>
+            </div>
+            <p class="text-slate-400 text-sm max-w-md">
+                Select a character card to inspect their Season 4 role, signature trait, and iconic quote.
+            </p>
+        </div>
+
+        <div id="charactersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            <!-- Populated by JS -->
+        </div>
+
+        <div id="characterSpotlight" class="mt-8 bg-slate-900/85 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- Section 2: Rosé, Time Rings & Techniques Explorer -->
+    <section id="routines" class="relative z-[2] py-24 lg:py-28 bg-slate-950/75 border-y border-slate-800/80 overflow-x-clip">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+                <div class="min-w-0">
+                    <span class="text-pink-300 text-xs font-bold tracking-widest uppercase">Super Saiyan Rosé, Time Rings &amp; Training</span>
+                    <h2 class="font-serifDisplay text-3xl sm:text-4xl font-bold text-white mt-1">Super Season 4 Arts Explorer</h2>
+                </div>
+
+                <div class="inline-flex flex-wrap p-1.5 rounded-2xl bg-slate-900 border border-slate-800 gap-1.5">
+                    <button type="button" data-routine="cooking" class="routine-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-sky-400 text-slate-950 shadow cursor-pointer">
+                        Future SOS &amp; Rosé
+                    </button>
+                    <button type="button" data-routine="seasons" class="routine-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white cursor-pointer">
+                        Merged Zamasu &amp; Vegito
+                    </button>
+                    <button type="button" data-routine="promises" class="routine-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white cursor-pointer">
+                        Krillin, Gohan &amp; Prep
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <div id="routineVisualCard" class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-xl">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div id="routineItemsList" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: All 30 Episodes Guide & Navigation -->
+    <section id="episodes" class="relative z-[2] py-24 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-clip">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-6">
+            <div>
+                <span class="text-sky-300 text-xs font-bold tracking-widest uppercase">Complete Super Season 4 Chronicle</span>
+                <h2 class="font-serifDisplay text-3xl sm:text-4xl font-bold text-white mt-1">All 30 Episodes (EP 47 – EP 76)</h2>
+                <p class="text-slate-400 text-sm mt-2">Every episode of Dragon Ball Super Season 4 (EP 47–76) is displayed below with instant navigation, phase filtering, and safe external links.</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+                <input id="episodeSearch" type="text" placeholder="Search episode title or number..."
+                    class="px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400 w-full sm:w-64">
+
+                <select id="arcFilter"
+                    class="px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-slate-200 focus:outline-none focus:border-sky-400 cursor-pointer">
+                    <option value="ALL">All Super Season 4 Phases (30 Eps)</option>
+                    <option value="Future SOS & Investigation">Part I: Future SOS &amp; Black’s Mystery (Ep 47–55)</option>
+                    <option value="Rosé, Zamasu & Climax">Part II: Rosé, Merged Zamasu &amp; Farewell (Ep 56–67)</option>
+                    <option value="Training & Gohan’s Comeback">Part III: Krillin, Gohan &amp; Tournament Prep (Ep 68–76)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Quick Episode Jump Bar -->
+        <div class="mb-8 bg-slate-900/80 border border-slate-800/90 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-1.5" id="quickEpisodePills">
+                <!-- Populated by JS (EP 47 - EP 76 quick jump pills) -->
+            </div>
+            <div id="episodeNavIndicator" class="text-xs font-semibold text-sky-300 shrink-0">
+                Showing All Super Season 4 Episodes 47 – 76
+            </div>
+        </div>
+
+        <!-- All 30 Episodes Grid -->
+        <div id="episodesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <!-- Populated immediately by JS -->
+        </div>
+    </section>
+
+    <!-- Section 4: Trailers, Opening & External Navigation Links (+ Admin Studio) -->
+    <section id="videos" class="relative z-[2] py-24 lg:py-28 bg-slate-950/80 border-y border-slate-800/80 overflow-x-clip">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-pink-300 text-xs font-bold tracking-widest uppercase">External Navigation Hub</span>
+                    <h2 class="font-serifDisplay text-3xl sm:text-4xl font-bold text-white mt-1">Super Themes, Clips &amp; Official Pages</h2>
+                </div>
+                <p class="text-slate-400 text-sm max-w-md">
+                    Navigate directly to Dragon Ball Super themes, clips, and official series pages in a new tab.
+                </p>
+            </div>
+
+            <!-- Admin Link Studio (Hidden until PIN 1960 is verified) -->
+            <div id="adminLinkStudio" class="hidden mb-10 bg-slate-900/95 border border-sky-400/45 rounded-2xl p-6 shadow-2xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+                    <div>
+                        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-300">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            Admin Link Manager Unlocked
+                        </div>
+                        <h3 class="font-serifDisplay text-xl font-bold text-white mt-1">Edit External Navigation Links</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">Only safe HTTPS/HTTP URLs are accepted; changes save automatically to your browser.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="resetAllAdminLinksBtn" type="button"
+                            class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors cursor-pointer">
+                            Reset Defaults
+                        </button>
+                        <button id="lockAdminBtn" type="button"
+                            class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-red-950/80 hover:bg-red-900 text-red-200 border border-red-700/50 transition-colors cursor-pointer">
+                            Lock Admin
+                        </button>
+                    </div>
+                </div>
+
+                <div id="adminFeedbackBanner" class="hidden mt-4 px-4 py-2.5 rounded-xl bg-emerald-950/70 border border-emerald-600/40 text-emerald-200 text-xs font-medium"></div>
+
+                <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-3">4 Super Theme &amp; Clip Links</h4>
+                        <div id="adminTrailersLinksList" class="space-y-3"></div>
+                    </div>
+
+                    <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-pink-300 mb-3">Official &amp; Related Pages</h4>
+                        <div id="adminPagesLinksList" class="space-y-3"></div>
+                    </div>
+
+                    <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-4">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-3">Super Season 4 Episode Links (EP 47 – 76)</h4>
+                        <div id="adminEpisodesLinksList" class="space-y-2.5 max-h-96 overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="trailersNavGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-serifDisplay text-lg font-bold text-white">Official Portals &amp; Series Pages</h3>
+                    <span class="text-xs text-slate-400">Opens safe external page</span>
+                </div>
+                <div id="relatedPagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Battlefields & Factions -->
+    <section id="circles" class="relative z-[2] py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+            <span class="text-sky-300 text-xs font-bold tracking-widest uppercase">Future Timeline, Universe 10 &amp; Earth</span>
+            <h2 class="font-serifDisplay text-3xl sm:text-4xl font-bold text-white mt-1">Worlds &amp; Factions</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-5 space-y-4">
+                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-2">Legendary Season 4 Realms</h3>
+                <div id="settingsList" class="space-y-4">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-slate-900/85 border border-slate-800 rounded-2xl p-6 sm:p-8">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-serifDisplay text-xl font-bold text-white">Key Figures of Super Season 4</h3>
+                    <span class="text-xs px-2.5 py-1 rounded-full bg-sky-400/15 text-sky-200 border border-sky-400/35 font-semibold">EP 47–76</span>
+                </div>
+                <div id="castCircleGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
+                    <!-- Populated by JS -->
+                </div>
+                <div id="circleQuoteBox" class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 text-sm text-slate-300 italic">
+                    Select any character above to read their Dragon Ball Super Season 4 line.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-[2] border-t border-slate-800/90 bg-[#040710] py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="font-jpSerif text-sky-300 font-bold">超</span>
+                <span>Dragon Ball Super — Season 4 (30 Episodes • EP 47–76) Showcase</span>
+            </div>
+            <div>
+                Fan tribute interface • Verified safe external links
+            </div>
+        </div>
+    </footer>
+
+    <!-- Episode Detail Modal -->
+    <div id="episodeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative">
+            <button id="closeEpisodeModal" type="button"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">
+                ✕
+            </button>
+            <div id="episodeModalContent">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin PIN Modal -->
+    <div id="adminPinModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-6 shadow-2xl relative">
+            <button id="closePinModalBtn" type="button"
+                class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">
+                ✕
+            </button>
+            <div class="flex items-center gap-2.5 mb-3">
+                <div class="w-8 h-8 rounded-full bg-sky-400/20 border border-sky-300/45 flex items-center justify-center text-sky-200 font-bold text-xs">
+                    超
+                </div>
+                <h3 class="font-serifDisplay text-lg font-bold text-white">Admin Link Access</h3>
+            </div>
+            <p class="text-xs text-slate-400 mb-4">Enter the administrator PIN to manage external navigation URLs.</p>
+            <form id="adminPinForm" class="space-y-3">
+                <input id="adminPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="Enter PIN"
+                    class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white tracking-widest focus:outline-none focus:border-sky-400">
+                <p id="adminPinError" class="hidden text-xs text-red-400 font-medium">Incorrect PIN. Please try again.</p>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" id="cancelPinBtn"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                        class="px-5 py-2 rounded-xl text-xs font-bold bg-sky-400 hover:bg-sky-300 text-slate-950 cursor-pointer">
+                        Unlock
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 0. SAFE URL SANITIZER
+        // =========================================================================
+        const SAFE_FALLBACK_URL = 'https://www.crunchyroll.com/series/GR19V7816/dragon-ball-super';
+
+        function sanitizeSafeUrl(rawUrl, fallback = SAFE_FALLBACK_URL) {
+            if (typeof rawUrl !== 'string') return fallback;
+            const trimmed = rawUrl.trim();
+            if (!trimmed) return fallback;
+            try {
+                const parsed = new URL(trimmed);
+                if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+                    return parsed.href;
+                }
+            } catch (_) {
+                // Invalid URL falls back safely
+            }
+            return fallback;
+        }
+
+        // =========================================================================
+        // 1. DRAGON BALL SUPER SEASON 4 DATA (30 Episodes: EP 47 - EP 76)
+        // =========================================================================
+        const ADMIN_PIN = '1960';
+        const STORAGE_KEY = 'dbz_super_season4_30eps_safe_links_v1';
+
+        const charactersData = [
+            {
+                id: 'future-trunks',
+                name: 'Future Trunks',
+                jpName: '「未来」トランクス',
+                role: 'Last Hope of the Future Timeline',
+                specialty: 'Sword of Hope, Super Saiyan Rage & Time Travel',
+                apartment: 'Ruined Future Earth',
+                accent: 'from-sky-400 to-cyan-600',
+                badgeColor: 'bg-sky-950/90 text-sky-200 border-sky-400/50',
+                quote: 'I won’t let the future be wiped out again!',
+                bio: 'Returning to the past for help against a dark new threat, Future Trunks fights alongside Goku and Vegeta to protect what remains of his world.'
+            },
+            {
+                id: 'goku-black',
+                name: 'Goku Black (Super Saiyan Rosé)',
+                jpName: 'ゴクウブラック / 超サイヤ人ロゼ',
+                role: 'Harbinger of the Zero Mortal Plan',
+                specialty: 'Super Saiyan Rosé, Ki Blade & Time Ring',
+                apartment: 'Future Timeline & Universe 10',
+                accent: 'from-pink-400 to-rose-700',
+                badgeColor: 'bg-pink-950/90 text-pink-200 border-pink-400/50',
+                quote: 'This divine power is known as Super Saiyan Rosé.',
+                bio: 'Wielding Goku’s face and a Time Ring, Black advances a ruthless plan across timelines and awakens the radiant Super Saiyan Rosé form.'
+            },
+            {
+                id: 'zamasu',
+                name: 'Zamasu & Merged Zamasu',
+                jpName: 'ザマス / 合体ザマス',
+                role: 'Rogue Kaioshin Apprentice',
+                specialty: 'Immortality, Divine Blades & Potara Merge',
+                apartment: 'Universe 10 • Future World',
+                accent: 'from-purple-400 to-indigo-700',
+                badgeColor: 'bg-purple-950/90 text-purple-200 border-purple-400/50',
+                quote: 'Justice belongs to the gods alone.',
+                bio: 'Obsessed with eradicating mortals, Zamasu schemes across timelines and merges with Goku Black into a towering divine threat.'
+            },
+            {
+                id: 'son-gohan-s4',
+                name: 'Son Gohan',
+                jpName: '孫悟飯',
+                role: 'Scholar & Returning Warrior',
+                specialty: 'Reunion with Trunks & Training Comeback',
+                apartment: 'Earth • Universe 7',
+                accent: 'from-amber-300 to-orange-500',
+                badgeColor: 'bg-amber-950/90 text-amber-200 border-amber-400/50',
+                quote: 'I’ll train hard and find my own strength again!',
+                bio: 'Reuniting with Future Trunks and later stepping up to train with Piccolo and Goku, Gohan rebuilds his fighting edge as new challenges loom.'
+            },
+            {
+                id: 'krillin-goku-s4',
+                name: 'Goku & Krillin',
+                jpName: '孫悟空 ＆ クリリン',
+                role: 'Lifelong Martial Arts Rivals',
+                specialty: 'Muten Ichiban Training & Forest Trials',
+                apartment: 'Earth • Universe 7',
+                accent: 'from-blue-400 to-indigo-600',
+                badgeColor: 'bg-blue-950/90 text-blue-200 border-blue-400/50',
+                quote: 'Nothing beats training together like we used to!',
+                bio: 'From facing Goku Black and Zamasu to revisiting old training grounds with Master Roshi and Krillin, Goku keeps pushing forward.'
+            }
+        ];
+
+        const routinesData = {
+            cooking: {
+                title: 'Future SOS & Rosé',
+                jp: '未来からのSOSと超サイヤ人ロゼ',
+                desc: 'Future Trunks arrives from a shattered future, prompting an investigation into the Time Rings and Goku Black’s Super Saiyan Rosé form.',
+                color: '#38bdf8',
+                items: [
+                    { num: '01', name: 'SOS from the Future', jp: '未来からのSOS', desc: 'A desperate distress call brings Future Trunks back through time.' },
+                    { num: '02', name: 'Time Ring Mystery', jp: '時の指輪の謎', desc: 'Beerus and Whis explain how Time Rings work across timelines.' },
+                    { num: '03', name: 'Universe 10 Inquiry', jp: '第10宇宙への調査', desc: 'Goku, Beerus, and Whis visit Gowasu and Zamasu in Universe 10.' },
+                    { num: '04', name: 'Super Saiyan Rosé', jp: '超サイヤ人ロゼの覚醒', desc: 'Goku Black unveils a pink-hued divine transformation and ki blade.' },
+                    { num: '05', name: 'Zero Mortal Plan', jp: '「人間0計画」の真意', desc: 'Black and Zamasu reveal their plan to wipe out mortals.' },
+                    { num: '06', name: 'Super Saiyan Rage', jp: 'トランクスの怒りの力', desc: 'Future Trunks channels his resolve into an explosive surge.' }
+                ]
+            },
+            seasons: {
+                title: 'Merged Zamasu & Vegito',
+                jp: '合体ザマスとベジットブルー',
+                desc: 'Merged Zamasu pushes the heroes to the brink as Potara fusion, the Sword of Hope, and an emotional farewell define the Future arc climax.',
+                color: '#f472b6',
+                items: [
+                    { num: '01', name: 'Vegeta’s Counterattack', jp: 'ベジータの激闘', desc: 'Vegeta takes on Black and Zamasu with fierce Saiyan pride.' },
+                    { num: '02', name: 'Merged Zamasu', jp: '合体ザマスの降臨', desc: 'Goku Black and Zamasu fuse into an overwhelming divine warrior.' },
+                    { num: '03', name: 'Vegito Blue Returns', jp: 'ベジットブルー見参', desc: 'Goku and Vegeta fuse via Potara earrings to face Merged Zamasu.' },
+                    { num: '04', name: 'Sword of Hope', jp: '希望の剣', desc: 'Future Trunks gathers energy from survivors for a decisive strike.' },
+                    { num: '05', name: 'Zen-Oh’s Arrival', jp: '全王様の登場', desc: 'A dramatic turning point reshapes the future battle.' },
+                    { num: '06', name: 'Farewell to Trunks', jp: 'さらばトランクス', desc: 'Future Trunks and Mai depart with new hope as the arc closes.' }
+                ]
+            },
+            promises: {
+                title: 'Krillin, Gohan & Prep',
+                jp: 'クリリンと悟飯、新たな修業',
+                desc: 'Following the future crisis, episodes 68–76 explore Shenron’s wish, Goku and Krillin’s training nostalgia, and Gohan’s return to battle.',
+                color: '#facc15',
+                items: [
+                    { num: '01', name: 'Shenron’s Wish', jp: '神龍よ、願いを叶えたまえ', desc: 'The Dragon Balls are gathered back on Earth after the future crisis.' },
+                    { num: '02', name: 'Goku vs. Arale', jp: '悟空VSアラレ', desc: 'A wild crossover clash brings comedic chaos and big laughs.' },
+                    { num: '03', name: 'Krillin’s Old Grounds', jp: 'クリリンと懐かしの修業場', desc: 'Goku and Krillin revisit Master Roshi’s training and face past fears.' },
+                    { num: '04', name: 'Great Saiyaman Film', jp: 'グレートサイヤマン映画', desc: 'Gohan gets swept up in a surprising movie shoot.' },
+                    { num: '05', name: 'Baseball & Teamwork', jp: '野球大会と共闘', desc: 'Universe 6 and Universe 7 share a lighthearted baseball game.' },
+                    { num: '06', name: 'Gohan’s Fighting Spirit', jp: '悟飯の闘志再燃', desc: 'Gohan tests his strength and sharpens his battle readiness.' }
+                ]
+            }
+        };
+
+        const defaultEpisodesData = [
+            { num: 47, arc: 'Future SOS & Investigation', title: 'An SOS from the Future! A Dark New Enemy Emerges!!', jpTitle: '未来からのSOS! 黒き新たな敵あらわる!!', synopsis: 'Peace in the present is interrupted when a time machine arrives with Future Trunks fleeing a dark new threat in his timeline.', highlight: 'Future Trunks returns to the past as a dark enemy threatens his world.', url: 'https://animetoonhindi.com/streambeta/?url=KWTDkOEwJObQ2Eh' },
+            { num: 48, arc: 'Future SOS & Investigation', title: 'Hope!! Once More Awaken in the Present, Trunks', jpTitle: '希望!! 再び現在で目覚めよトランクス', synopsis: 'After arriving in the past, Future Trunks recovers and faces the shock of seeing his younger self and the present crew.', highlight: 'Future Trunks wakes up in the present timeline.', url: 'https://animetoonhindi.com/streambeta/?url=JmyAC9j2u15jgld' },
+            { num: 49, arc: 'Future SOS & Investigation', title: 'A Message from the Future! Goku Black Invades!', jpTitle: '未来からのメッセージ! ゴクウブラック襲来!', synopsis: 'Future Trunks explains the threat of Goku Black while Beerus and Whis warn about the consequences of time travel.', highlight: 'Future Trunks details Goku Black’s rampage.', url: 'https://animetoonhindi.com/streambeta/?url=4mQiXShl68scHxh' },
+            { num: 50, arc: 'Future SOS & Investigation', title: 'Goku vs. Black! The Closed Path to the Future!', jpTitle: '悟空VSブラック! 閉ざされた未来への道!', synopsis: 'Goku Black crosses into the present timeline and clashes with Goku, setting his sights on the time machine.', highlight: 'First clash between Goku and Goku Black.', url: 'https://animetoonhindi.com/streambeta/?url=wptSBZYiJI7UwJz' },
+            { num: 51, arc: 'Future SOS & Investigation', title: 'Feelings That Travel Beyond Time! Trunks and Mai', jpTitle: '時を超えた想い トランクスとマイ', synopsis: 'Bulma works to repair the time machine while Future Trunks recalls surviving alongside Mai and questions Black’s Time Ring.', highlight: 'Time machine repairs and memories of Future Mai.', url: 'https://animetoonhindi.com/streambeta/?url=JrlJTdUVgZSRUyo' },
+            { num: 52, arc: 'Future SOS & Investigation', title: 'Master and Student Reunited! Son Gohan and “Future” Trunks', jpTitle: '師弟再会 孫悟飯と「未来」トランクス', synopsis: 'While repairs continue, Future Trunks visits Gohan and confronts how much things have changed in the present.', highlight: 'Emotional reunion between Future Trunks and Gohan.', url: 'https://animetoonhindi.com/streambeta/?url=RHPf8VB6lyE4H6s' },
+            { num: 53, arc: 'Future SOS & Investigation', title: 'Uncover Black’s Identity! To the Sacred World of the Kais of Universe 10!', jpTitle: 'ブラックの正体を暴け! 第10宇宙の界王神界へ!', synopsis: 'Investigating the connection between Black’s ki and a Kaioshin, Goku, Beerus, and Whis head to Universe 10.', highlight: 'Trip to Universe 10 to meet Gowasu and Zamasu.', url: 'https://animetoonhindi.com/streambeta/?url=NNudAbLwFs7IAez' },
+            { num: 54, arc: 'Future SOS & Investigation', title: 'He Who Is of Saiyan Blood: Trunks’s Resolve', jpTitle: 'サイヤ人の血をひく者 トランクスの決意', synopsis: 'Future Trunks trains to grow stronger for the return trip to the future while Zamasu’s dark thoughts deepen.', highlight: 'Future Trunks sharpens his resolve for the future.', url: 'https://animetoonhindi.com/streambeta/?url=nXllWGBSPMbNyUP' },
+            { num: 55, arc: 'Future SOS & Investigation', title: 'I Want to See Son Goku! A Summons from Zen-Oh-Sama!', jpTitle: '孫悟空に会いたい! 全王様からの呼び出し!', synopsis: 'Goku is summoned by Zen-Oh, who wants a friend to play with and hands over a special button.', highlight: 'Goku meets Zen-Oh and receives the summoning button.', url: 'https://animetoonhindi.com/streambeta/?url=ko1SiaTABEPCPXx' },
+            { num: 56, arc: 'Rosé, Zamasu & Climax', title: 'Rematch with Goku Black! The Appearance of Super Saiyan Rosé!!', jpTitle: '再戦ゴクウブラック! 超サイヤ人ロゼ登場!!', synopsis: 'Returning to the future, Goku and Vegeta face Goku Black as he unveils Super Saiyan Rosé.', highlight: 'Debut of Goku Black’s Super Saiyan Rosé form.', url: 'https://animetoonhindi.com/streambeta/?url=lsdNOn1QCJgUfJX' },
+            { num: 57, arc: 'Rosé, Zamasu & Climax', title: 'The God with an Invincible Body! Zamasu’s Advent', jpTitle: '不死身の体を持つ神 ザマス降臨', synopsis: 'Zamasu enters the fray alongside Goku Black, leaving Goku, Vegeta, and Trunks in a desperate struggle.', highlight: 'Zamasu joins the battle with an immortal body.', url: 'https://animetoonhindi.com/streambeta/?url=j5h11UPXhXgGRhk' },
+            { num: 58, arc: 'Rosé, Zamasu & Climax', title: 'Zamasu and Black! The Mystery of the Two Deepens', jpTitle: 'ザマスとブラック 深まる二人の謎', synopsis: 'Back in the present, the heroes piece together clues about Zamasu and Goku Black while planning their next move.', highlight: 'Piecing together the truth behind Zamasu and Black.', url: 'https://animetoonhindi.com/streambeta/?url=ibh8wFLA3l73jEh' },
+            { num: 59, arc: 'Rosé, Zamasu & Climax', title: 'Protect the Kaioshin Gowasu! Destroy Zamasu!', jpTitle: '界王神ゴワスを守れ! ザマスを破壊せよ!', synopsis: 'Goku, Beerus, and Whis intervene in the present timeline to stop Zamasu before his plan takes root.', highlight: 'Confrontation with Zamasu in the present timeline.', url: 'https://animetoonhindi.com/streambeta/?url=VuHtv7Ws1Af5MZO' },
+            { num: 60, arc: 'Rosé, Zamasu & Climax', title: 'Back to the Future! Goku Black’s Identity Is Revealed!!', jpTitle: '再び未来へ! ゴクウブラックの正体!!', synopsis: 'The true identity of Goku Black is uncovered before Goku, Vegeta, and Trunks return to the future.', highlight: 'Goku Black’s true identity is revealed.', url: 'https://animetoonhindi.com/streambeta/?url=p8YRU0BU251RcwK' },
+            { num: 61, arc: 'Rosé, Zamasu & Climax', title: 'Zamasu’s Ambition! The Awful “Zero Mortal Plan” Is Revealed', jpTitle: 'ザマスの野望! 語られる恐怖の「人間0計画」', synopsis: 'Goku Black and Zamasu lay out their Zero Mortal Plan as the battle in the future intensifies.', highlight: 'Full revelation of the Zero Mortal Plan.', url: 'https://animetoonhindi.com/streambeta/?url=iP5jEzOjHqTqFs7' },
+            { num: 62, arc: 'Rosé, Zamasu & Climax', title: 'I’ll Protect the World! Trunks’s Angry Super Power Explosion!!', jpTitle: '世界はオレが守る! トランクス怒りの超パワー炸裂!!', synopsis: 'Driven by grief and determination to protect his loved ones, Future Trunks unleashes an explosive surge of power.', highlight: 'Future Trunks erupts with Super Saiyan Rage.', url: 'https://animetoonhindi.com/streambeta/?url=ugQyEKGNDYDZDQm' },
+            { num: 63, arc: 'Rosé, Zamasu & Climax', title: 'Don’t Defile Saiyan Cells! The Curtain Rises on Vegeta’s Battle!!', jpTitle: 'サイヤ人の細胞を汚すな! ベジータの激闘の幕開け!!', synopsis: 'Vegeta steps forward to challenge Goku Black and Zamasu with fierce pride.', highlight: 'Vegeta’s intense counterattack against Black and Zamasu.', url: 'https://animetoonhindi.com/streambeta/?url=YbnNcLtEM8LspQW' },
+            { num: 64, arc: 'Rosé, Zamasu & Climax', title: 'Praise and Adore Him! The Explosive Birth of Merged Zamasu!!', jpTitle: '讃えよ! 崇めよ! 合体ザマス爆誕!!', synopsis: 'Goku Black and Zamasu merge via Potara earrings into Merged Zamasu, escalating the crisis to new heights.', highlight: 'Birth of Merged Zamasu.', url: 'https://animetoonhindi.com/streambeta/?url=gVsKvjD7M7vM8I9' },
+            { num: 65, arc: 'Rosé, Zamasu & Climax', title: 'Final Judgment?! The Supreme God’s Ultimate Power', jpTitle: '最後の審判か!? 絶対神の究極の力', synopsis: 'Merged Zamasu unleashes overwhelming attacks as the heroes search for a way to break through.', highlight: 'Merged Zamasu’s full assault on the heroes.', url: 'https://animetoonhindi.com/streambeta/?url=x4TeAG3nnRYVdLI' },
+            { num: 66, arc: 'Rosé, Zamasu & Climax', title: 'The Climactic Battle! The Miraculous Power of a Relentless Warrior!', jpTitle: '決戦! 諦めない戦士たちの奇跡の力!', synopsis: 'Goku and Vegeta fuse into Vegito Blue, and Future Trunks draws upon hope for a decisive strike.', highlight: 'Vegito Blue and Future Trunks’s climactic stand.', url: 'https://animetoonhindi.com/streambeta/?url=w2zOKH4MWrMsNqv' },
+            { num: 67, arc: 'Rosé, Zamasu & Climax', title: 'With New Hope!! In Our Hearts — Farewell, Trunks', jpTitle: '新たな希望!! を胸に さらばトランクス', synopsis: 'After a dramatic resolution in the future, Future Trunks and Mai depart with new hope as the Future arc concludes.', highlight: 'Emotional farewell to Future Trunks and Mai.', url: 'https://animetoonhindi.com/streambeta/?url=lFf2sHw9rWFAqql' },
+            { num: 68, arc: 'Training & Gohan’s Comeback', title: 'Come Forth, Shenron! Whose Wish Will Be Granted?!', jpTitle: '出でよ神龍! 願いを叶えるのは誰だ!?', synopsis: 'Goku gathers the Dragon Balls to make a wish, leading to an unexpected twist over who gets their wish granted.', highlight: 'Gathering the Dragon Balls after the future crisis.', url: 'https://animetoonhindi.com/streambeta/?url=0sVpbNevXPythyv' },
+            { num: 69, arc: 'Training & Gohan’s Comeback', title: 'Goku vs. Arale! An Absurd Battle Ends the Earth?!', jpTitle: '悟空VSアラレ! ハチャメチャバトルで地球が終わる!?', synopsis: 'A special awards ceremony turns into a chaotic clash when Arale arrives and tests Goku’s limits.', highlight: 'Goku faces Arale in a high-energy comedy showdown.', url: 'https://animetoonhindi.com/streambeta/?url=31tx9dN1iTXdDxD' },
+            { num: 70, arc: 'Training & Gohan’s Comeback', title: 'Challenge from Champa! This Time a Baseball Game?!', jpTitle: 'シャンパからの挑戦状! 今度は野球で勝負だ!?', synopsis: 'Champa challenges Beerus to a friendly baseball game between Universe 6 and Universe 7 full of slapstick moments.', highlight: 'Universe 6 and Universe 7 face off on the baseball diamond.', url: 'https://animetoonhindi.com/streambeta/?url=6qhDRgjMbXkpgP0' },
+            { num: 71, arc: 'Training & Gohan’s Comeback', title: 'The Death of Goku! An Assassination That Must Be Executed', jpTitle: '悟空死す! 絶対執行の暗殺依頼', synopsis: 'Goku hires Hit to test his strength in an intense battle that pushes Goku to his limits.', highlight: 'Hit takes on a contract to battle Goku.', url: 'https://animetoonhindi.com/streambeta/?url=4une9MHdrQalQ3M' },
+            { num: 72, arc: 'Training & Gohan’s Comeback', title: 'Will There Be a Counterattack?! The Invisible Killing Strike!!', jpTitle: '反撃なるか!? 見えない殺しの技!!', synopsis: 'Goku and Hit continue their high-stakes clash as Goku looks for a way to overcome Hit’s lethal strikes.', highlight: 'Climactic showdown between Goku and Hit.', url: 'https://animetoonhindi.com/streambeta/?url=xbJjoU8cZfuju45' },
+            { num: 73, arc: 'Training & Gohan’s Comeback', title: 'Gohan’s Misfortune! An Unexpected Great Saiyaman Movie?!', jpTitle: '悟飯の災難! まさかのグレートサイヤマン映画!?', synopsis: 'Gohan gets drawn into a movie shoot starring the Great Saiyaman and ends up pulling off real stunts.', highlight: 'Great Saiyaman action on a movie set.', url: 'https://animetoonhindi.com/streambeta/?url=A6ZoD49yt4U3ywz' },
+            { num: 74, arc: 'Training & Gohan’s Comeback', title: 'For the Ones He Loves! The Unbeatable Great Saiyaman!!', jpTitle: '愛するもののために! 鉄壁のグレートサイヤマン!!', synopsis: 'Gohan protects his family and neighbors as a crisis strikes during the filming.', highlight: 'Gohan steps up to protect those close to him.', url: 'https://animetoonhindi.com/streambeta/?url=BWLUglHpwKO3InB' },
+            { num: 75, arc: 'Training & Gohan’s Comeback', title: 'Goku and Krillin! Back to the Old Familiar Training Ground!', jpTitle: '悟空とクリリン! 懐かしの修業の場へ', synopsis: 'Looking for a training partner, Goku teams up with Krillin to revisit Master Roshi’s old training grounds.', highlight: 'Goku and Krillin reunite for nostalgic training.', url: 'https://animetoonhindi.com/streambeta/?url=Zt0MJDJJZ3dTuSD' },
+            { num: 76, arc: 'Training & Gohan’s Comeback', title: 'Defeat These Terrifying Enemies! Krillin’s Fighting Spirit Returns!', jpTitle: '恐敵を打ち破れ! クリリンの闘志ふたたび!', synopsis: 'Goku and Krillin confront illusions of past foes in the forest as Krillin’s fighting spirit reignites.', highlight: 'Krillin’s fighting spirit returns alongside Goku.', url: 'https://animetoonhindi.com/streambeta/?url=2Me9VO1ZISOcOka' }
+        ];
+
+        const defaultTrailersData = [
+            {
+                id: 'trailer-pv',
+                tag: 'Opening Theme',
+                title: 'Chōzetsu Dynamic! — Kazuya Yoshii',
+                jp: 'OP「超絶☆ダイナミック!」吉井和哉',
+                desc: 'Navigate to the Dragon Ball Super opening theme search.',
+                url: 'https://www.youtube.com/results?search_query=Dragon+Ball+Super+Opening+Chozetsu+Dynamic+Kazuya+Yoshii'
+            },
+            {
+                id: 'opening-theme',
+                tag: 'Future Arc Clips',
+                title: 'Goku Black Super Saiyan Rosé Highlights',
+                jp: 'ドラゴンボール超 ゴクウブラック ロゼ',
+                desc: 'Explore highlights from the Future Trunks arc clashes.',
+                url: 'https://www.youtube.com/results?search_query=Dragon+Ball+Super+Goku+Black+Super+Saiyan+Rose'
+            },
+            {
+                id: 'ending-theme',
+                tag: 'Training & Clashes',
+                title: 'Goku, Hit & Krillin Season 4 Moments',
+                jp: '悟空・ヒット・クリリン 活躍集',
+                desc: 'Explore highlights from Season 4 battles and training episodes.',
+                url: 'https://www.youtube.com/results?search_query=Dragon+Ball+Super+Goku+vs+Hit+episode+71+72'
+            },
+            {
+                id: 'season-digest',
+                tag: 'Streaming Hub',
+                title: 'Watch Dragon Ball Super on Crunchyroll',
+                jp: 'ドラゴンボール超 配信ページ',
+                desc: 'Open the official Crunchyroll series page for Dragon Ball Super.',
+                url: 'https://www.crunchyroll.com/series/GR19V7816/dragon-ball-super'
+            }
+        ];
+
+        const defaultRelatedPagesData = [
+            {
+                id: 'page-official',
+                title: 'Dragon Ball Official Site',
+                subtitle: 'en.dragon-ball-official.com — News, manga & anime',
+                url: 'https://en.dragon-ball-official.com/'
+            },
+            {
+                id: 'page-crunchyroll',
+                title: 'Crunchyroll Dragon Ball Super Hub',
+                subtitle: 'Stream Dragon Ball Super episodes',
+                url: 'https://www.crunchyroll.com/series/GR19V7816/dragon-ball-super'
+            },
+            {
+                id: 'page-kanzenshuu',
+                title: 'Kanzenshuu Dragon Ball Super Guide',
+                subtitle: 'Episode listings, staff & series archive',
+                url: 'https://www.kanzenshuu.com/episode/super/list/'
+            },
+            {
+                id: 'page-mal',
+                title: 'MyAnimeList Dragon Ball Super Entry',
+                subtitle: 'Cast, voice actors & episode guide',
+                url: 'https://myanimelist.net/anime/30694/Dragon_Ball_Super'
+            }
+        ];
+
+        const settingsData = [
+            {
+                name: 'Future Earth & Ruined City',
+                jp: '未来の地球・荒廃した街',
+                tag: 'Future Timeline',
+                detail: 'EP 47–67 Focus',
+                desc: 'The war-torn future world where Future Trunks and Mai fight to survive against Goku Black and Zamasu.'
+            },
+            {
+                name: 'Universe 10 Kaioshin Realm',
+                jp: '第10宇宙・界王神界',
+                tag: 'Divine Realm',
+                detail: 'Universe 10',
+                desc: 'Home to Gowasu, Zamasu, and the Time Rings that hold the key to understanding Zamasu’s ambitions.'
+            },
+            {
+                name: 'Earth & Old Training Grounds',
+                jp: '地球・懐かしの修業場',
+                tag: 'Present Timeline',
+                detail: 'EP 47–76 Anchor',
+                desc: 'Where Future Trunks seeks refuge, and where Goku, Krillin, and Gohan train and prepare for upcoming challenges.'
+            }
+        ];
+
+        const castCircleData = [
+            { name: 'Future Trunks', title: 'Future Warrior', quote: 'I won’t let the future be wiped out again!' },
+            { name: 'Goku Black', title: 'Super Saiyan Rosé', quote: 'This divine power is known as Super Saiyan Rosé.' },
+            { name: 'Zamasu', title: 'Rogue Kaioshin', quote: 'Justice belongs to the gods alone.' },
+            { name: 'Son Gohan', title: 'Returning Fighter', quote: 'I’ll train hard and find my own strength again!' },
+            { name: 'Krillin', title: 'Earth Warrior', quote: 'My fighting spirit isn’t done yet!' },
+            { name: 'Goku', title: 'U7 Saiyans’ Ace', quote: 'Nothing beats training together like we used to!' }
+        ];
+
+        // =========================================================================
+        // 2. ADMIN LINK STATE & PERSISTENCE
+        // =========================================================================
+        let isAdminUnlocked = false;
+
+        function cloneDefaults() {
+            const episodesMap = {};
+            defaultEpisodesData.forEach(ep => {
+                episodesMap[ep.num] = sanitizeSafeUrl(ep.url);
+            });
+            return {
+                trailers: defaultTrailersData.map(t => ({ id: t.id, url: sanitizeSafeUrl(t.url) })),
+                pages: defaultRelatedPagesData.map(p => ({ id: p.id, url: sanitizeSafeUrl(p.url) })),
+                episodes: episodesMap
+            };
+        }
+
+        function loadSavedLinks() {
+            const base = cloneDefaults();
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return base;
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed.trailers)) {
+                    parsed.trailers.forEach(item => {
+                        const target = base.trailers.find(t => t.id === item.id);
+                        if (target && item.url) target.url = sanitizeSafeUrl(item.url, target.url);
+                    });
+                }
+                if (Array.isArray(parsed.pages)) {
+                    parsed.pages.forEach(item => {
+                        const target = base.pages.find(p => p.id === item.id);
+                        if (target && item.url) target.url = sanitizeSafeUrl(item.url, target.url);
+                    });
+                }
+                if (parsed.episodes && typeof parsed.episodes === 'object') {
+                    Object.keys(parsed.episodes).forEach(k => {
+                        if (parsed.episodes[k]) {
+                            base.episodes[k] = sanitizeSafeUrl(parsed.episodes[k], base.episodes[k] || SAFE_FALLBACK_URL);
+                        }
+                    });
+                }
+            } catch (err) {
+                console.warn('Could not load saved links:', err);
+            }
+            return base;
+        }
+
+        let savedLinks = loadSavedLinks();
+
+        function persistLinks() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(savedLinks));
+            } catch (err) {
+                console.warn('Could not save links:', err);
+            }
+        }
+
+        // =========================================================================
+        // 3. RENDER CHARACTERS & SPOTLIGHT
+        // =========================================================================
+        let selectedCharacterId = charactersData[0].id;
+
+        function renderCharacters() {
+            const grid = document.getElementById('charactersGrid');
+            const spotlight = document.getElementById('characterSpotlight');
+            if (!grid || !spotlight) return;
+
+            grid.innerHTML = charactersData.map(char => {
+                const active = char.id === selectedCharacterId;
+                return `
+                    <button type="button" data-char-id="${char.id}"
+                        class="text-left rounded-2xl p-5 border transition-all cursor-pointer ${
+                            active
+                                ? 'bg-slate-900 border-sky-400 shadow-lg shadow-sky-950/40 ring-1 ring-sky-400/50'
+                                : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
+                        }">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${char.accent} flex items-center justify-center font-jpSerif font-black text-slate-950 text-base mb-4 shadow">
+                            ${char.jpName.charAt(0)}
+                        </div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-pink-300 mb-1">${char.role}</div>
+                        <h3 class="font-serifDisplay font-bold text-base text-white">${char.name}</h3>
+                        <p class="font-jpSerif text-xs text-slate-400 mt-0.5">${char.jpName}</p>
+                    </button>
+                `;
+            }).join('');
+
+            grid.querySelectorAll('button[data-char-id]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedCharacterId = btn.getAttribute('data-char-id');
+                    renderCharacters();
+                });
+            });
+
+            const current = charactersData.find(c => c.id === selectedCharacterId) || charactersData[0];
+            spotlight.innerHTML = `
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-3 max-w-3xl">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold border ${current.badgeColor}">${current.specialty}</span>
+                            <span class="text-xs text-slate-400">Realm: ${current.apartment}</span>
+                        </div>
+                        <h3 class="font-serifDisplay text-2xl sm:text-3xl font-bold text-white">
+                            ${current.name} <span class="font-jpSerif text-base font-normal text-slate-400 ml-2">${current.jpName}</span>
+                        </h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">${current.bio}</p>
+                    </div>
+                    <div class="lg:max-w-sm w-full p-5 rounded-2xl bg-slate-950/90 border border-slate-800">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-sky-300 mb-2">Iconic Super Season 4 Line</div>
+                        <p class="text-sm text-slate-200 italic leading-relaxed">“${current.quote}”</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 4. RENDER TECHNIQUES EXPLORER
+        // =========================================================================
+        let currentRoutineKey = 'cooking';
+
+        function renderRoutines() {
+            const visualCard = document.getElementById('routineVisualCard');
+            const itemsList = document.getElementById('routineItemsList');
+            const data = routinesData[currentRoutineKey];
+            if (!visualCard || !itemsList || !data) return;
+
+            document.querySelectorAll('.routine-tab').forEach(tab => {
+                const isSelected = tab.getAttribute('data-routine') === currentRoutineKey;
+                tab.className = isSelected
+                    ? 'routine-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-sky-400 text-slate-950 shadow cursor-pointer'
+                    : 'routine-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white cursor-pointer';
+            });
+
+            visualCard.innerHTML = `
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-4" style="background:${data.color}22; color:${data.color}; border:1px solid ${data.color}55;">
+                        ${data.jp}
+                    </span>
+                    <h3 class="font-serifDisplay text-2xl font-bold text-white mb-3">${data.title}</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-6">${data.desc}</p>
+                </div>
+                <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                    <span>Super Season 4 Arts Archive</span>
+                    <span class="font-bold" style="color:${data.color};">6 Signature Beats</span>
+                </div>
+            `;
+
+            itemsList.innerHTML = data.items.map(item => `
+                <div class="bg-slate-900/80 border border-slate-800 hover:border-sky-400/40 rounded-2xl p-5 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-black tracking-wider px-2.5 py-0.5 rounded-md bg-slate-950 text-sky-300 border border-slate-800">${item.num}</span>
+                        <span class="font-jpSerif text-xs text-slate-400">${item.jp}</span>
+                    </div>
+                    <h4 class="font-serifDisplay font-bold text-base text-white mb-1.5">${item.name}</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">${item.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 5. RENDER ALL 30 EPISODES IMMEDIATELY WITH SAFE NAVIGATION
+        // =========================================================================
+        const episodesGrid = document.getElementById('episodesGrid');
+        const episodeSearch = document.getElementById('episodeSearch');
+        const arcFilter = document.getElementById('arcFilter');
+        const quickEpisodePills = document.getElementById('quickEpisodePills');
+        const episodeNavIndicator = document.getElementById('episodeNavIndicator');
+
+        function renderQuickEpisodePills() {
+            if (!quickEpisodePills) return;
+            quickEpisodePills.innerHTML = defaultEpisodesData.map(ep => {
+                const label = String(ep.num).padStart(2, '0');
+                return `
+                    <button type="button" data-jump-ep="${ep.num}"
+                        class="px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-950 hover:bg-sky-400 text-slate-300 hover:text-slate-950 border border-slate-800 hover:border-sky-300 transition-colors cursor-pointer">
+                        EP ${label}
+                    </button>
+                `;
+            }).join('');
+
+            quickEpisodePills.querySelectorAll('button[data-jump-ep]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const epNum = Number(btn.getAttribute('data-jump-ep'));
+                    if (episodeSearch) episodeSearch.value = '';
+                    if (arcFilter) arcFilter.value = 'ALL';
+                    renderEpisodes();
+                    const card = document.getElementById(`episode-card-${epNum}`);
+                    if (card) {
+                        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        card.classList.add('ring-2', 'ring-sky-400');
+                        setTimeout(() => card.classList.remove('ring-2', 'ring-sky-400'), 1600);
+                    }
+                });
+            });
+        }
+
+        function getFilteredEpisodes() {
+            const q = (episodeSearch?.value || '').trim().toLowerCase();
+            const arc = arcFilter?.value || 'ALL';
+
+            return defaultEpisodesData.filter(ep => {
+                const matchesArc = arc === 'ALL' || ep.arc === arc;
+                const epCode = `ep ${String(ep.num).padStart(2, '0')} episode ${ep.num}`;
+                const matchesQuery = !q ||
+                    ep.title.toLowerCase().includes(q) ||
+                    ep.jpTitle.toLowerCase().includes(q) ||
+                    ep.synopsis.toLowerCase().includes(q) ||
+                    epCode.includes(q);
+                return matchesArc && matchesQuery;
+            });
+        }
+
+        function renderEpisodes() {
+            if (!episodesGrid) return;
+            const list = getFilteredEpisodes();
+
+            if (episodeNavIndicator) {
+                episodeNavIndicator.textContent = list.length === defaultEpisodesData.length
+                    ? 'Showing All Super Season 4 Episodes 47 – 76'
+                    : `Showing ${list.length} of ${defaultEpisodesData.length} Episodes`;
+            }
+
+            if (list.length === 0) {
+                episodesGrid.innerHTML = `
+                    <div class="col-span-full bg-slate-900/70 border border-slate-800 rounded-2xl p-8 text-center">
+                        <p class="text-slate-300 font-medium">No Dragon Ball Super Season 4 episodes match your search.</p>
+                        <button id="clearEpisodeFiltersBtn" type="button" class="mt-3 px-4 py-2 rounded-xl bg-sky-400 text-slate-950 text-xs font-bold cursor-pointer">
+                            Reset Filter
+                        </button>
+                    </div>
+                `;
+                document.getElementById('clearEpisodeFiltersBtn')?.addEventListener('click', () => {
+                    if (episodeSearch) episodeSearch.value = '';
+                    if (arcFilter) arcFilter.value = 'ALL';
+                    renderEpisodes();
+                });
+                return;
+            }
+
+            episodesGrid.innerHTML = list.map(ep => {
+                const epBadge = `EP ${String(ep.num).padStart(2, '0')}`;
+                const epUrl = sanitizeSafeUrl(savedLinks.episodes[ep.num] || ep.url);
+                return `
+                    <article id="episode-card-${ep.num}"
+                        class="h-full bg-slate-900/85 border border-slate-800 hover:border-sky-400/50 rounded-2xl p-5 flex flex-col justify-between transition-all shadow-lg">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-sky-400/15 border border-sky-300/35 text-sky-200 font-bold text-xs tracking-wider">
+                                    ${epBadge}
+                                </span>
+                                <span class="text-[11px] font-medium text-slate-400 truncate">${ep.arc}</span>
+                            </div>
+
+                            <h3 class="font-serifDisplay font-bold text-base text-white leading-snug mb-1">
+                                ${ep.title}
+                            </h3>
+                            <p class="font-jpSerif text-xs text-pink-300/90 mb-3">${ep.jpTitle}</p>
+                            <p class="text-xs text-slate-300 leading-relaxed line-clamp-3 mb-4">
+                                ${ep.synopsis}
+                            </p>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2">
+                            <button type="button" data-open-ep="${ep.num}"
+                                class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors cursor-pointer">
+                                Details
+                            </button>
+                            <a href="${epUrl}" target="_blank" rel="noopener noreferrer nofollow"
+                                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-bold transition-colors">
+                                <span>Open Page</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            episodesGrid.querySelectorAll('button[data-open-ep]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const epNum = Number(btn.getAttribute('data-open-ep'));
+                    openEpisodeDetailModal(epNum);
+                });
+            });
+        }
+
+        function openEpisodeDetailModal(epNum) {
+            const modal = document.getElementById('episodeModal');
+            const content = document.getElementById('episodeModalContent');
+            const ep = defaultEpisodesData.find(item => item.num === epNum);
+            if (!modal || !content || !ep) return;
+
+            const epUrl = sanitizeSafeUrl(savedLinks.episodes[ep.num] || ep.url);
+            const epBadge = `EPISODE ${String(ep.num).padStart(2, '0')}`;
+
+            content.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-400/15 text-sky-200 border border-sky-300/35">${epBadge}</span>
+                        <span class="text-xs text-slate-400">${ep.arc}</span>
+                    </div>
+                    <div>
+                        <h3 class="font-serifDisplay text-2xl font-bold text-white">${ep.title}</h3>
+                        <p class="font-jpSerif text-sm text-pink-300 mt-1">${ep.jpTitle}</p>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">${ep.synopsis}</p>
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-sky-300 mb-1">Key Episode Highlight</div>
+                        <p class="text-xs text-slate-200">${ep.highlight}</p>
+                    </div>
+                    <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            ${ep.num > 47 ? `<button type="button" data-modal-nav="${ep.num - 1}" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 cursor-pointer">← EP ${String(ep.num - 1).padStart(2, '0')}</button>` : ''}
+                            ${ep.num < 76 ? `<button type="button" data-modal-nav="${ep.num + 1}" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 cursor-pointer">EP ${String(ep.num + 1).padStart(2, '0')} →</button>` : ''}
+                        </div>
+                        <a href="${epUrl}" target="_blank" rel="noopener noreferrer nofollow"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-pink-400 hover:from-sky-300 hover:to-pink-300 text-slate-950 font-bold text-xs shadow-lg">
+                            <span>Navigate to Episode Page</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
+                </div>
+            `;
+
+            content.querySelectorAll('button[data-modal-nav]').forEach(navBtn => {
+                navBtn.addEventListener('click', () => {
+                    openEpisodeDetailModal(Number(navBtn.getAttribute('data-modal-nav')));
+                });
+            });
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // =========================================================================
+        // 6. RENDER TRAILERS, THEMES & OFFICIAL PAGES
+        // =========================================================================
+        function renderTrailersAndPages() {
+            const trailersGrid = document.getElementById('trailersNavGrid');
+            const pagesGrid = document.getElementById('relatedPagesGrid');
+
+            if (trailersGrid) {
+                trailersGrid.innerHTML = defaultTrailersData.map(item => {
+                    const current = savedLinks.trailers.find(t => t.id === item.id);
+                    const href = sanitizeSafeUrl(current?.url || item.url);
+                    return `
+                        <a href="${href}" target="_blank" rel="noopener noreferrer nofollow"
+                            class="group bg-slate-900/85 border border-slate-800 hover:border-sky-400/55 rounded-2xl p-5 flex flex-col justify-between transition-all shadow-lg">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-400/15 text-sky-200 border border-sky-400/35">
+                                        ${item.tag}
+                                    </span>
+                                    <span class="text-slate-400 group-hover:text-sky-300 transition-colors text-sm">↗</span>
+                                </div>
+                                <h3 class="font-serifDisplay font-bold text-base text-white group-hover:text-sky-200 transition-colors mb-1">
+                                    ${item.title}
+                                </h3>
+                                <p class="font-jpSerif text-xs text-pink-300/90 mb-2">${item.jp}</p>
+                                <p class="text-xs text-slate-400 leading-relaxed">${item.desc}</p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-800/90 text-xs font-semibold text-sky-300 group-hover:translate-x-0.5 transition-transform">
+                                Navigate to External Page →
+                            </div>
+                        </a>
+                    `;
+                }).join('');
+            }
+
+            if (pagesGrid) {
+                pagesGrid.innerHTML = defaultRelatedPagesData.map(page => {
+                    const current = savedLinks.pages.find(p => p.id === page.id);
+                    const href = sanitizeSafeUrl(current?.url || page.url);
+                    return `
+                        <a href="${href}" target="_blank" rel="noopener noreferrer nofollow"
+                            class="group p-4 rounded-xl bg-slate-950/90 border border-slate-800 hover:border-pink-300/50 transition-all flex items-start justify-between gap-3">
+                            <div>
+                                <div class="font-semibold text-sm text-white group-hover:text-pink-300 transition-colors">${page.title}</div>
+                                <div class="text-xs text-slate-400 mt-1">${page.subtitle}</div>
+                            </div>
+                            <span class="text-slate-400 group-hover:text-pink-300 text-sm shrink-0">↗</span>
+                        </a>
+                    `;
+                }).join('');
+            }
+        }
+
+        // =========================================================================
+        // 7. RENDER BATTLEFIELDS & FACTIONS
+        // =========================================================================
+        function renderCircles() {
+            const settingsList = document.getElementById('settingsList');
+            const castGrid = document.getElementById('castCircleGrid');
+            const quoteBox = document.getElementById('circleQuoteBox');
+
+            if (settingsList) {
+                settingsList.innerHTML = settingsData.map(loc => `
+                    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-300">${loc.tag}</span>
+                            <span class="font-jpSerif text-xs text-slate-400">${loc.jp}</span>
+                        </div>
+                        <h4 class="font-serifDisplay font-bold text-lg text-white">${loc.name}</h4>
+                        <div class="text-xs text-pink-300 font-medium mb-2">${loc.detail}</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">${loc.desc}</p>
+                    </div>
+                `).join('');
+            }
+
+            if (castGrid && quoteBox) {
+                castGrid.innerHTML = castCircleData.map((member, idx) => `
+                    <button type="button" data-cast-idx="${idx}"
+                        class="text-left p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 hover:border-sky-400/50 transition-all cursor-pointer">
+                        <div class="font-bold text-xs sm:text-sm text-white">${member.name}</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">${member.title}</div>
+                    </button>
+                `).join('');
+
+                castGrid.querySelectorAll('button[data-cast-idx]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const member = castCircleData[Number(btn.getAttribute('data-cast-idx'))];
+                        if (member) {
+                            quoteBox.innerHTML = `<span class="text-sky-300 font-semibold not-italic">${member.name}:</span> “${member.quote}”`;
+                        }
+                    });
+                });
+            }
+        }
+
+        // =========================================================================
+        // 8. ADMIN LINK MANAGER (PIN 1960)
+        // =========================================================================
+        function showAdminBanner(msg) {
+            const banner = document.getElementById('adminFeedbackBanner');
+            if (!banner) return;
+            banner.textContent = msg;
+            banner.classList.remove('hidden');
+            setTimeout(() => banner.classList.add('hidden'), 2600);
+        }
+
+        function unlockAdminSession() {
+            isAdminUnlocked = true;
+            const studio = document.getElementById('adminLinkStudio');
+            const btnText = document.getElementById('adminBtnText');
+            if (btnText) btnText.textContent = 'Admin Active';
+            if (studio) {
+                studio.classList.remove('hidden');
+                renderAdminStudio();
+                studio.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function lockAdminSession() {
+            isAdminUnlocked = false;
+            const studio = document.getElementById('adminLinkStudio');
+            const btnText = document.getElementById('adminBtnText');
+            if (btnText) btnText.textContent = 'Admin';
+            studio?.classList.add('hidden');
+        }
+
+        function renderAdminStudio() {
+            const trailersList = document.getElementById('adminTrailersLinksList');
+            const pagesList = document.getElementById('adminPagesLinksList');
+            const episodesList = document.getElementById('adminEpisodesLinksList');
+
+            if (trailersList) {
+                trailersList.innerHTML = defaultTrailersData.map(item => {
+                    const current = savedLinks.trailers.find(t => t.id === item.id);
+                    const val = sanitizeSafeUrl(current?.url || item.url);
+                    return `
+                        <div class="space-y-1">
+                            <label class="block text-[11px] font-semibold text-slate-300">${item.title}</label>
+                            <input type="url" data-admin-trailer="${item.id}" value="${val}"
+                                class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-400">
+                        </div>
+                    `;
+                }).join('');
+
+                trailersList.querySelectorAll('input[data-admin-trailer]').forEach(input => {
+                    input.addEventListener('change', () => {
+                        const id = input.getAttribute('data-admin-trailer');
+                        const target = savedLinks.trailers.find(t => t.id === id);
+                        if (target) {
+                            const safeUrl = sanitizeSafeUrl(input.value, target.url);
+                            input.value = safeUrl;
+                            target.url = safeUrl;
+                            persistLinks();
+                            renderTrailersAndPages();
+                            showAdminBanner('Safe trailer / theme navigation link updated.');
+                        }
+                    });
+                });
+            }
+
+            if (pagesList) {
+                pagesList.innerHTML = defaultRelatedPagesData.map(page => {
+                    const current = savedLinks.pages.find(p => p.id === page.id);
+                    const val = sanitizeSafeUrl(current?.url || page.url);
+                    return `
+                        <div class="space-y-1">
+                            <label class="block text-[11px] font-semibold text-slate-300">${page.title}</label>
+                            <input type="url" data-admin-page="${page.id}" value="${val}"
+                                class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-pink-300">
+                        </div>
+                    `;
+                }).join('');
+
+                pagesList.querySelectorAll('input[data-admin-page]').forEach(input => {
+                    input.addEventListener('change', () => {
+                        const id = input.getAttribute('data-admin-page');
+                        const target = savedLinks.pages.find(p => p.id === id);
+                        if (target) {
+                            const safeUrl = sanitizeSafeUrl(input.value, target.url);
+                            input.value = safeUrl;
+                            target.url = safeUrl;
+                            persistLinks();
+                            renderTrailersAndPages();
+                            showAdminBanner('Safe portal page URL updated.');
+                        }
+                    });
+                });
+            }
+
+            if (episodesList) {
+                episodesList.innerHTML = defaultEpisodesData.map(ep => {
+                    const val = sanitizeSafeUrl(savedLinks.episodes[ep.num] || ep.url);
+                    return `
+                        <div class="space-y-1">
+                            <label class="block text-[11px] font-semibold text-slate-300">EP ${String(ep.num).padStart(2, '0')} — ${ep.title}</label>
+                            <input type="url" data-admin-ep="${ep.num}" value="${val}"
+                                class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-amber-300">
+                        </div>
+                    `;
+                }).join('');
+
+                episodesList.querySelectorAll('input[data-admin-ep]').forEach(input => {
+                    input.addEventListener('change', () => {
+                        const epNum = Number(input.getAttribute('data-admin-ep'));
+                        if (epNum) {
+                            const currentVal = savedLinks.episodes[epNum] || SAFE_FALLBACK_URL;
+                            const safeUrl = sanitizeSafeUrl(input.value, currentVal);
+                            input.value = safeUrl;
+                            savedLinks.episodes[epNum] = safeUrl;
+                            persistLinks();
+                            renderEpisodes();
+                            showAdminBanner(`Safe Super Episode ${String(epNum).padStart(2, '0')} link updated.`);
+                        }
+                    });
+                });
+            }
+        }
+
+        // =========================================================================
+        // 9. AMBIENT PARTICLE CANVAS (Super Saiyan Blue Cyan / Rosé Sparks)
+        // =========================================================================
+        let particleMode = 'sakura';
+        const canvas = document.getElementById('ambientCanvas');
+        const ctx = canvas ? canvas.getContext('2d') : null;
+        let particles = [];
+
+        function resizeCanvas() {
+            if (!canvas) return;
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function initParticles() {
+            if (!canvas) return;
+            particles = Array.from({ length: 34 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: 2 + Math.random() * 4,
+                vx: -0.4 + Math.random() * 0.9,
+                vy: 0.4 + Math.random() * 0.9,
+                angle: Math.random() * Math.PI * 2,
+                spin: (Math.random() - 0.5) * 0.03
+            }));
+        }
+
+        function animateParticles() {
+            if (!canvas || !ctx) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(p => {
+                p.x += p.vx + Math.sin(p.angle) * 0.3;
+                p.y -= p.vy * 0.85;
+                p.angle += p.spin;
+
+                if (p.y > canvas.height + 10) p.y = -10;
+                if (p.y < -10) p.y = canvas.height + 10;
+                if (p.x > canvas.width + 10) p.x = -10;
+                if (p.x < -10) p.x = canvas.width + 10;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.angle);
+                if (particleMode === 'sakura') {
+                    ctx.fillStyle = 'rgba(56, 189, 248, 0.65)';
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.r * 0.9, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.fillStyle = 'rgba(244, 114, 182, 0.65)';
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.r * 0.85, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            });
+
+            requestAnimationFrame(animateParticles);
+        }
+
+        // =========================================================================
+        // 10. EVENT BINDINGS & INITIALIZATION
+        // =========================================================================
+        document.querySelectorAll('.routine-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                currentRoutineKey = tab.getAttribute('data-routine') || 'cooking';
+                renderRoutines();
+            });
+        });
+
+        episodeSearch?.addEventListener('input', renderEpisodes);
+        arcFilter?.addEventListener('change', renderEpisodes);
+
+        document.getElementById('closeEpisodeModal')?.addEventListener('click', () => {
+            const modal = document.getElementById('episodeModal');
+            modal?.classList.add('hidden');
+            modal?.classList.remove('flex');
+        });
+
+        document.getElementById('episodeModal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'episodeModal') {
+                e.currentTarget.classList.add('hidden');
+                e.currentTarget.classList.remove('flex');
+            }
+        });
+
+        const adminPinModal = document.getElementById('adminPinModal');
+        const adminPinInput = document.getElementById('adminPinInput');
+        const adminPinError = document.getElementById('adminPinError');
+
+        function closePinModal() {
+            adminPinModal?.classList.add('hidden');
+            adminPinModal?.classList.remove('flex');
+            if (adminPinInput) adminPinInput.value = '';
+            adminPinError?.classList.add('hidden');
+        }
+
+        document.getElementById('adminToggleBtn')?.addEventListener('click', () => {
+            if (isAdminUnlocked) {
+                const studio = document.getElementById('adminLinkStudio');
+                studio?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                return;
+            }
+            adminPinModal?.classList.remove('hidden');
+            adminPinModal?.classList.add('flex');
+            setTimeout(() => adminPinInput?.focus(), 50);
+        });
+
+        document.getElementById('closePinModalBtn')?.addEventListener('click', closePinModal);
+        document.getElementById('cancelPinBtn')?.addEventListener('click', closePinModal);
+
+        document.getElementById('adminPinForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if ((adminPinInput?.value || '').trim() === ADMIN_PIN) {
+                closePinModal();
+                unlockAdminSession();
+            } else {
+                adminPinError?.classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('lockAdminBtn')?.addEventListener('click', lockAdminSession);
+
+        document.getElementById('resetAllAdminLinksBtn')?.addEventListener('click', () => {
+            if (!isAdminUnlocked) return;
+            savedLinks = cloneDefaults();
+            persistLinks();
+            renderAdminStudio();
+            renderTrailersAndPages();
+            renderEpisodes();
+            showAdminBanner('Safe default Dragon Ball Super Season 4 links restored.');
+        });
+
+        document.getElementById('particleToggleBtn')?.addEventListener('click', () => {
+            particleMode = particleMode === 'sakura' ? 'sunlight' : 'sakura';
+            const label = document.getElementById('particleLabel');
+            const dot = document.getElementById('particleDot');
+            if (label) label.textContent = particleMode === 'sakura' ? 'Super Saiyan Blue Sparks' : 'Rosé Aura Sparks';
+            if (dot) {
+                dot.className = particleMode === 'sakura'
+                    ? 'w-2 h-2 rounded-full bg-sky-300 animate-pulse'
+                    : 'w-2 h-2 rounded-full bg-pink-400 animate-pulse';
+            }
+        });
+
+        window.addEventListener('resize', resizeCanvas);
+
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            initParticles();
+            animateParticles();
+            renderCharacters();
+            renderRoutines();
+            renderQuickEpisodePills();
+            renderEpisodes();
+            renderTrailersAndPages();
+            renderCircles();
+        });
+    </script>
+</body>
+</html>
